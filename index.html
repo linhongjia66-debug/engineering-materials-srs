@@ -1639,6 +1639,142 @@ textarea.code-io:focus { border-color: var(--em-pri); }
   .setting-desc { font-size: 11.5px; }
   .seg-opt { padding: 5px 8px; font-size: 12px; }
 }
+
+/* ================= 大题冲刺专区样式 ================= */
+.big-head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.big-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 10px;
+  padding: 6px 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--em-ink-2);
+  border-bottom: 1px dashed var(--em-border-strong);
+}
+.big-group-title:first-child { margin-top: 4px; }
+.big-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.big-card {
+  background: var(--em-surface);
+  border: 1px solid var(--em-border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--em-shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+  transition: border-color 0.15s ease;
+}
+.big-card:hover { border-color: var(--em-border-strong); }
+.big-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.big-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.big-card-ops {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.big-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--em-pri);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.big-stem {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.68;
+  color: var(--em-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 12px;
+}
+.big-ans-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.big-ans-wrap.is-hidden {
+  display: none;
+}
+.big-ans-box {
+  background: var(--em-ok-soft, rgba(16, 185, 129, 0.08));
+  border: 1px solid color-mix(in srgb, var(--em-ok) 26%, transparent);
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+.big-ans-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--em-ok);
+  margin-bottom: 4px;
+}
+.big-ans-body {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--em-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.big-exp-box {
+  background: var(--em-surface-2);
+  border: 1px solid var(--em-border);
+  border-radius: 12px;
+  padding: 10px 13px;
+}
+.big-exp-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--em-ink-3);
+  margin-bottom: 4px;
+}
+.big-exp-body {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--em-ink-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.big-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--em-border);
+}
+@media (max-width: 720px) {
+  .big-card { padding: 14px; border-radius: 14px; }
+  .big-stem { font-size: 14.8px; }
+  .big-head-actions { width: 100%; }
+  .big-head-actions .btn { flex: 1; justify-content: center; }
+}
 </style>
 </head>
 <body>
@@ -1663,6 +1799,11 @@ textarea.code-io:focus { border-color: var(--em-pri); }
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
         <span>今日学习</span>
         <span class="badge num" id="rail-due-badge" style="display:none">0</span>
+      </button>
+      <button class="rail-btn" data-nav="big" id="rail-big">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>大题专区</span>
+        <span class="badge num" id="rail-big-badge">35</span>
       </button>
       <button class="rail-btn" data-nav="bank" id="rail-bank">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -1795,6 +1936,10 @@ textarea.code-io:focus { border-color: var(--em-pri); }
             </div>
 
             <div class="quick-row">
+              <button class="btn btn-soft btn-sm" id="btn-go-big">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--em-pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>大题专区 (35)</span>
+              </button>
               <button class="btn btn-soft btn-sm" id="btn-drill-wrong">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--em-bad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span>错题强化</span>
@@ -1873,6 +2018,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
 
           <div class="filter-pills" id="bank-status-pills">
             <button class="pill-btn on" data-filter="all">全部</button>
+            <button class="pill-btn" data-filter="big">大题(35)</button>
             <button class="pill-btn" data-filter="wrong">错题本</button>
             <button class="pill-btn" data-filter="star">已收藏</button>
             <button class="pill-btn" data-filter="due">待复习</button>
@@ -1887,6 +2033,45 @@ textarea.code-io:focus { border-color: var(--em-pri); }
           <div id="bank-load-more" style="margin-top:12px;display:none">
             <button class="btn btn-soft btn-block" id="btn-bank-more">加载更多题目</button>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== BIG QUESTIONS PAGE ==================== -->
+      <section class="page" id="pg-big">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">大题冲刺专区</h1>
+              <p class="page-subtitle" id="big-subtitle">计算与填空 19 题 + 符号与简答 16 题，共 35 道大题单独整理</p>
+            </div>
+            <div class="big-head-actions">
+              <button class="btn btn-soft btn-sm" id="btn-big-toggle-all">隐藏答案自测</button>
+              <button class="btn btn-pri btn-sm" id="btn-big-drill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>专项刷大题</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="input-field" id="big-search" placeholder="搜索大题关键词（如：软化系数、细度模数、配合比、Q235、F300）" />
+            </div>
+            <div class="select-pair">
+              <select class="select-field" id="big-ch-filter" aria-label="按章节筛选大题"></select>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="big-filter-pills">
+            <button class="pill-btn on" data-bigfilter="all">全部大题 (35)</button>
+            <button class="pill-btn" data-bigfilter="fill">计算与填空 (19)</button>
+            <button class="pill-btn" data-bigfilter="short">符号与简答 (16)</button>
+            <button class="pill-btn" data-bigfilter="unmaster">未掌握</button>
+            <button class="pill-btn" data-bigfilter="star">已收藏</button>
+          </div>
+
+          <div id="big-list"></div>
         </div>
       </section>
 
@@ -1986,6 +2171,13 @@ textarea.code-io:focus { border-color: var(--em-pri); }
         <span class="mnav-badge" id="mnav-due-badge" style="display:none">0</span>
       </span>
       <span>今日</span>
+    </button>
+    <button class="mnav-btn" data-nav="big" id="mnav-big">
+      <span class="mnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="mnav-badge" id="mnav-big-badge">35</span>
+      </span>
+      <span>大题</span>
     </button>
     <button class="mnav-btn" data-nav="bank" id="mnav-bank">
       <span class="mnav-icon-wrap">
@@ -2493,7 +2685,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
   function showPage(name) {
     currentPage = name;
     document.body.classList.toggle("in-session", name === "session");
-    ["home", "bank", "stats", "session"].forEach(p => {
+    ["home", "big", "bank", "stats", "session"].forEach(p => {
       $("pg-" + p).classList.toggle("on", p === name);
     });
     document.querySelectorAll("[data-nav]").forEach(btn => {
@@ -2501,6 +2693,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     });
     updateNavBadges();
     if (name === "home") renderHome();
+    if (name === "big") renderBigPage();
     if (name === "bank") {
       bankVisibleLimit = BANK_PAGE_SIZE;
       renderBank();
@@ -2513,6 +2706,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     const c = getCounts();
     const dueTxt = c.due > 99 ? "99+" : String(c.due);
     const wrongTxt = c.wrong > 99 ? "99+" : String(c.wrong);
+    const bigCount = ITEMS.filter(x => x.type === "fill" || x.type === "short").length;
     [$("rail-due-badge"), $("mnav-due-badge")].forEach(el => {
       if (!el) return;
       el.textContent = dueTxt;
@@ -2522,6 +2716,11 @@ textarea.code-io:focus { border-color: var(--em-pri); }
       if (!el) return;
       el.textContent = wrongTxt;
       el.style.display = c.wrong > 0 ? "inline-block" : "none";
+    });
+    [$("rail-big-badge"), $("mnav-big-badge")].forEach(el => {
+      if (!el) return;
+      el.textContent = String(bigCount);
+      el.style.display = bigCount > 0 ? "inline-block" : "none";
     });
   }
 
@@ -3522,12 +3721,153 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     return { new: "t-new", learn: "t-learn", review: "t-review", master: "t-master" }[p] || "t-new";
   }
 
+  /* ================= 大题冲刺专区（计算/填空 + 符号/简答） ================= */
+  let bigFilter = "all";
+  let bigChapter = "all";
+  let bigQuery = "";
+  let bigHideAll = false;
+  let bigToggledIds = new Set();
+
+  function getBigItems() {
+    const typeRank = { fill: 0, short: 1 };
+    return ITEMS
+      .filter(it => it.type === "fill" || it.type === "short")
+      .slice()
+      .sort((a, b) => {
+        if (typeRank[a.type] !== typeRank[b.type]) return typeRank[a.type] - typeRank[b.type];
+        if (a.ch !== b.ch) return a.ch.localeCompare(b.ch, "zh-CN");
+        const na = parseInt(String(a.id).replace(/\D+/g, ""), 10) || 0;
+        const nb = parseInt(String(b.id).replace(/\D+/g, ""), 10) || 0;
+        return na - nb;
+      });
+  }
+
+  function getFilteredBigItems() {
+    const q = bigQuery.trim().toLowerCase();
+    return getBigItems().filter(it => {
+      if (bigChapter !== "all" && it.ch !== bigChapter) return false;
+      if (bigFilter === "fill" && it.type !== "fill") return false;
+      if (bigFilter === "short" && it.type !== "short") return false;
+      if (bigFilter === "unmaster" && it.phase === "master") return false;
+      if (bigFilter === "star" && !it.starred) return false;
+      if (q) {
+        const hay = (it.q + " " + (it.ans || "") + " " + (it.exp || "") + " " + it.ch + " " + it.id).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderBigPage() {
+    const allBig = getBigItems();
+    const fillCnt = allBig.filter(x => x.type === "fill").length;
+    const shortCnt = allBig.filter(x => x.type === "short").length;
+    const masterCnt = allBig.filter(x => x.phase === "master").length;
+
+    const chapters = [...new Set(allBig.map(it => it.ch))];
+    $("big-ch-filter").innerHTML = `<option value="all">全部章节（${allBig.length}）</option>` +
+      chapters.map(ch => {
+        const cnt = allBig.filter(x => x.ch === ch).length;
+        return `<option value="${esc(ch)}" ${bigChapter === ch ? "selected" : ""}>${esc(ch)}（${cnt}）</option>`;
+      }).join("");
+
+    document.querySelectorAll("#big-filter-pills .pill-btn").forEach(b => {
+      b.classList.toggle("on", b.dataset.bigfilter === bigFilter);
+      if (b.dataset.bigfilter === "all") b.textContent = `全部大题 (${allBig.length})`;
+      if (b.dataset.bigfilter === "fill") b.textContent = `计算与填空 (${fillCnt})`;
+      if (b.dataset.bigfilter === "short") b.textContent = `符号与简答 (${shortCnt})`;
+    });
+
+    const list = getFilteredBigItems();
+    $("big-subtitle").textContent = `当前显示 ${list.length} / ${allBig.length} 道大题（计算填空 ${fillCnt} · 符号简答 ${shortCnt} · 已掌握 ${masterCnt}）`;
+    $("btn-big-drill").disabled = list.length === 0;
+    $("btn-big-toggle-all").textContent = bigHideAll ? "展开全部答案" : "隐藏答案自测";
+
+    const container = $("big-list");
+    if (!list.length) {
+      container.innerHTML = `<div class="empty-box">没有匹配的大题，试试清空搜索或切换筛选条件。</div>`;
+      return;
+    }
+
+    // 按题型大类（计算填空 / 符号简答）+ 章节分组渲染
+    let html = "";
+    let seq = 0;
+    let lastGroup = "";
+    list.forEach(it => {
+      seq++;
+      const typeTitle = it.type === "fill" ? "计算与填空大题" : "符号与名词解释简答";
+      const groupKey = `${typeTitle} · ${it.ch}`;
+      if (groupKey !== lastGroup) {
+        if (lastGroup) html += `</div>`;
+        lastGroup = groupKey;
+        const gCnt = list.filter(x => (x.type === "fill" ? "计算与填空大题" : "符号与名词解释简答") + " · " + x.ch === groupKey).length;
+        html += `<div class="big-group-title"><span>${esc(groupKey)}</span><span class="num">${gCnt} 题</span></div><div class="big-cards">`;
+      }
+      const isHidden = bigHideAll ? !bigToggledIds.has(it.id) : bigToggledIds.has(it.id);
+      const ansText = getAnswerDisplayText(it);
+      html += `
+        <article class="big-card" data-bigid="${esc(it.id)}">
+          <div class="big-card-top">
+            <div class="big-card-tags">
+              <span class="big-num num">#${seq}</span>
+              <span class="tag">${TYPE_LABELS[it.type]}</span>
+              <span class="tag ${phaseClass(it.phase)}">${phaseLabel(it.phase)}</span>
+              ${it.conf === "C" ? '<span class="tag t-wrong">AI待核</span>' : ""}
+              <span class="bank-row-sub" style="margin:0">${esc(it.id)}</span>
+            </div>
+            <div class="big-card-ops">
+              <button class="btn btn-soft btn-sm big-act-star" data-id="${esc(it.id)}" title="收藏本题">${it.starred ? "★ 已收藏" : "☆ 收藏"}</button>
+              <button class="btn btn-soft btn-sm big-act-drill" data-id="${esc(it.id)}">单题测验</button>
+            </div>
+          </div>
+          <div class="big-stem">${esc(it.q)}</div>
+          <div class="big-ans-wrap ${isHidden ? "is-hidden" : ""}">
+            <div class="big-ans-box">
+              <div class="big-ans-label">标准答案</div>
+              <div class="big-ans-body">${esc(ansText)}</div>
+            </div>
+            ${it.exp ? `<div class="big-exp-box"><div class="big-exp-label">计算过程与解析</div><div class="big-exp-body">${esc(it.exp)}</div></div>` : ""}
+          </div>
+          <div class="big-card-foot">
+            <span class="bank-row-sub" style="margin:0">${it.src ? esc(it.src) : esc(it.ch)}</span>
+            <button class="btn btn-soft btn-sm big-act-toggle" data-id="${esc(it.id)}">${isHidden ? "显示答案与解析" : "收起答案"}</button>
+          </div>
+        </article>
+      `;
+    });
+    if (lastGroup) html += `</div>`;
+    container.innerHTML = html;
+
+    container.querySelectorAll(".big-act-toggle").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.id;
+        if (bigToggledIds.has(id)) bigToggledIds.delete(id);
+        else bigToggledIds.add(id);
+        renderBigPage();
+      };
+    });
+    container.querySelectorAll(".big-act-star").forEach(btn => {
+      btn.onclick = () => {
+        const it = ITEM_MAP.get(btn.dataset.id);
+        if (!it) return;
+        it.starred = !it.starred;
+        save();
+        renderBigPage();
+        toast(it.starred ? "已加入收藏" : "已取消收藏");
+      };
+    });
+    container.querySelectorAll(".big-act-drill").forEach(btn => {
+      btn.onclick = () => startDrillSession([btn.dataset.id], "大题单题自测");
+    });
+  }
+
   function getFilteredBankItems() {
     const now = Date.now();
     const q = bankQuery.trim().toLowerCase();
     return ITEMS.filter(it => {
       if (bankChapter !== "all" && it.ch !== bankChapter) return false;
       if (bankType !== "all" && it.type !== bankType) return false;
+      if (bankFilter === "big" && it.type !== "fill" && it.type !== "short") return false;
       if (bankFilter === "wrong" && !isWrongItem(it)) return false;
       if (bankFilter === "star" && !it.starred) return false;
       if (bankFilter === "due" && !((it.phase === "review" || it.phase === "master") && it.due <= now)) return false;
@@ -4106,6 +4446,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     $("btn-resume-go").onclick = resumeLearnSession;
     $("btn-resume-drop").onclick = () => abandonActiveLearn(true);
 
+    $("btn-go-big").onclick = () => showPage("big");
     $("btn-drill-wrong").onclick = () => {
       const ids = ITEMS.filter(isWrongItem).map(x => x.id);
       startDrillSession(ids, "错题专项强化");
@@ -4119,6 +4460,31 @@ textarea.code-io:focus { border-color: var(--em-pri); }
       save();
       renderHome();
       toast(S.settings.studyMode === "flash" ? "已切换为闪卡主动回忆模式" : "已切换为刷题模式");
+    };
+
+    $("big-search").oninput = (e) => {
+      bigQuery = e.target.value;
+      renderBigPage();
+    };
+    $("big-ch-filter").onchange = (e) => {
+      bigChapter = e.target.value;
+      renderBigPage();
+    };
+    document.querySelectorAll("#big-filter-pills .pill-btn").forEach(btn => {
+      btn.onclick = () => {
+        bigFilter = btn.dataset.bigfilter;
+        renderBigPage();
+      };
+    });
+    $("btn-big-toggle-all").onclick = () => {
+      bigHideAll = !bigHideAll;
+      bigToggledIds.clear();
+      renderBigPage();
+      toast(bigHideAll ? "已隐藏全部答案，点击单题可核对" : "已展开全部答案与解析");
+    };
+    $("btn-big-drill").onclick = () => {
+      const ids = getFilteredBigItems().map(x => x.id);
+      startDrillSession(ids, `大题专项 (${ids.length}题)`);
     };
 
     $("bank-search").oninput = (e) => {
