@@ -1805,6 +1805,11 @@ textarea.code-io:focus { border-color: var(--em-pri); }
         <span>大题专区</span>
         <span class="badge num" id="rail-big-badge">42</span>
       </button>
+      <button class="rail-btn" data-nav="focus" id="rail-focus">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>错题+收藏</span>
+        <span class="badge num" id="rail-focus-badge" style="display:none">0</span>
+      </button>
       <button class="rail-btn" data-nav="bank" id="rail-bank">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span>题库与错题</span>
@@ -1940,6 +1945,10 @@ textarea.code-io:focus { border-color: var(--em-pri); }
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--em-pri)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                 <span>大题专区 (42)</span>
               </button>
+              <button class="btn btn-soft btn-sm" id="btn-go-focus">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--em-warn, #d97706)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span id="btn-focus-label">错题+收藏</span>
+              </button>
               <button class="btn btn-soft btn-sm" id="btn-drill-wrong">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--em-bad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span>错题强化</span>
@@ -2018,6 +2027,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
 
           <div class="filter-pills" id="bank-status-pills">
             <button class="pill-btn on" data-filter="all">全部</button>
+            <button class="pill-btn" data-filter="focus">错题+收藏</button>
             <button class="pill-btn" data-filter="big">大题(42)</button>
             <button class="pill-btn" data-filter="wrong">错题本</button>
             <button class="pill-btn" data-filter="star">已收藏</button>
@@ -2064,14 +2074,54 @@ textarea.code-io:focus { border-color: var(--em-pri); }
           </div>
 
           <div class="filter-pills" id="big-filter-pills">
-            <button class="pill-btn on" data-bigfilter="all">全部大题 (35)</button>
+            <button class="pill-btn on" data-bigfilter="all">全部大题 (42)</button>
             <button class="pill-btn" data-bigfilter="fill">计算与填空 (19)</button>
-            <button class="pill-btn" data-bigfilter="short">符号与简答 (16)</button>
+            <button class="pill-btn" data-bigfilter="short">符号与简答 (23)</button>
             <button class="pill-btn" data-bigfilter="unmaster">未掌握</button>
             <button class="pill-btn" data-bigfilter="star">已收藏</button>
           </div>
 
           <div id="big-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== FOCUS UNION PAGE (错题 ∪ 收藏) ==================== -->
+      <section class="page" id="pg-focus">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">错题 + 收藏 · 重点并集</h1>
+              <p class="page-subtitle" id="focus-subtitle">自动合并所有错题与收藏题（自动去重），考前一键攻克薄弱点</p>
+            </div>
+            <div class="big-head-actions">
+              <button class="btn btn-soft btn-sm" id="btn-focus-toggle-all">隐藏答案自测</button>
+              <button class="btn btn-pri btn-sm" id="btn-focus-drill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>一键专刷并集</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" class="input-field" id="focus-search" placeholder="搜索错题与收藏题关键词..." />
+            </div>
+            <div class="select-pair">
+              <select class="select-field" id="focus-ch-filter" aria-label="按章节筛选重点题"></select>
+              <select class="select-field" id="focus-type-filter" aria-label="按题型筛选重点题"></select>
+            </div>
+          </div>
+
+          <div class="filter-pills" id="focus-filter-pills">
+            <button class="pill-btn on" data-focusfilter="union">全部并集 (0)</button>
+            <button class="pill-btn" data-focusfilter="both">既错又收藏 (0)</button>
+            <button class="pill-btn" data-focusfilter="wrong">含错题 (0)</button>
+            <button class="pill-btn" data-focusfilter="star">含收藏 (0)</button>
+            <button class="pill-btn" data-focusfilter="big">其中大题 (0)</button>
+          </div>
+
+          <div id="focus-list"></div>
         </div>
       </section>
 
@@ -2178,6 +2228,13 @@ textarea.code-io:focus { border-color: var(--em-pri); }
         <span class="mnav-badge" id="mnav-big-badge">42</span>
       </span>
       <span>大题</span>
+    </button>
+    <button class="mnav-btn" data-nav="focus" id="mnav-focus">
+      <span class="mnav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="mnav-badge is-bad" id="mnav-focus-badge" style="display:none">0</span>
+      </span>
+      <span>重点</span>
     </button>
     <button class="mnav-btn" data-nav="bank" id="mnav-bank">
       <span class="mnav-icon-wrap">
@@ -2685,7 +2742,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
   function showPage(name) {
     currentPage = name;
     document.body.classList.toggle("in-session", name === "session");
-    ["home", "big", "bank", "stats", "session"].forEach(p => {
+    ["home", "big", "focus", "bank", "stats", "session"].forEach(p => {
       $("pg-" + p).classList.toggle("on", p === name);
     });
     document.querySelectorAll("[data-nav]").forEach(btn => {
@@ -2694,6 +2751,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     updateNavBadges();
     if (name === "home") renderHome();
     if (name === "big") renderBigPage();
+    if (name === "focus") renderFocusPage();
     if (name === "bank") {
       bankVisibleLimit = BANK_PAGE_SIZE;
       renderBank();
@@ -2707,6 +2765,8 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     const dueTxt = c.due > 99 ? "99+" : String(c.due);
     const wrongTxt = c.wrong > 99 ? "99+" : String(c.wrong);
     const bigCount = ITEMS.filter(x => x.type === "fill" || x.type === "short").length;
+    const focusCount = ITEMS.filter(x => isWrongItem(x) || x.starred).length;
+    const focusTxt = focusCount > 99 ? "99+" : String(focusCount);
     [$("rail-due-badge"), $("mnav-due-badge")].forEach(el => {
       if (!el) return;
       el.textContent = dueTxt;
@@ -2722,6 +2782,13 @@ textarea.code-io:focus { border-color: var(--em-pri); }
       el.textContent = String(bigCount);
       el.style.display = bigCount > 0 ? "inline-block" : "none";
     });
+    [$("rail-focus-badge"), $("mnav-focus-badge")].forEach(el => {
+      if (!el) return;
+      el.textContent = focusTxt;
+      el.style.display = focusCount > 0 ? "inline-block" : "none";
+    });
+    const focusLbl = $("btn-focus-label");
+    if (focusLbl) focusLbl.textContent = `错题+收藏 (${focusCount})`;
   }
 
   /* ================= 首页渲染 ================= */
@@ -3861,12 +3928,171 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     });
   }
 
+  /* ================= 错题 + 收藏并集分区（错题 ∪ 收藏） ================= */
+  let focusFilter = "union";
+  let focusChapter = "all";
+  let focusType = "all";
+  let focusQuery = "";
+  let focusHideAll = false;
+  let focusToggledIds = new Set();
+
+  function getFocusUnionItems() {
+    return ITEMS
+      .filter(it => isWrongItem(it) || it.starred)
+      .slice()
+      .sort((a, b) => {
+        const aBoth = (isWrongItem(a) && a.starred) ? 1 : 0;
+        const bBoth = (isWrongItem(b) && b.starred) ? 1 : 0;
+        if (aBoth !== bBoth) return bBoth - aBoth;
+        if (b.lapses !== a.lapses) return b.lapses - a.lapses;
+        if (a.ch !== b.ch) return a.ch.localeCompare(b.ch, "zh-CN");
+        const na = parseInt(String(a.id).replace(/\D+/g, ""), 10) || 0;
+        const nb = parseInt(String(b.id).replace(/\D+/g, ""), 10) || 0;
+        return na - nb;
+      });
+  }
+
+  function getFilteredFocusItems() {
+    const q = focusQuery.trim().toLowerCase();
+    return getFocusUnionItems().filter(it => {
+      if (focusChapter !== "all" && it.ch !== focusChapter) return false;
+      if (focusType !== "all" && it.type !== focusType) return false;
+      const w = isWrongItem(it), s = Boolean(it.starred);
+      if (focusFilter === "both" && !(w && s)) return false;
+      if (focusFilter === "wrong" && !w) return false;
+      if (focusFilter === "star" && !s) return false;
+      if (focusFilter === "big" && it.type !== "fill" && it.type !== "short") return false;
+      if (q) {
+        const hay = (it.q + " " + (it.opts ? it.opts.join(" ") : "") + " " + (it.ans || "") + " " + (it.exp || "") + " " + it.ch + " " + it.id).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderFocusPage() {
+    const allUnion = getFocusUnionItems();
+    const bothCnt = allUnion.filter(x => isWrongItem(x) && x.starred).length;
+    const wrongCnt = allUnion.filter(isWrongItem).length;
+    const starCnt = allUnion.filter(x => x.starred).length;
+    const bigCnt = allUnion.filter(x => x.type === "fill" || x.type === "short").length;
+
+    const chapters = [...new Set(allUnion.map(it => it.ch))];
+    $("focus-ch-filter").innerHTML = `<option value="all">全部章节（${allUnion.length}）</option>` +
+      chapters.map(ch => {
+        const cnt = allUnion.filter(x => x.ch === ch).length;
+        return `<option value="${esc(ch)}" ${focusChapter === ch ? "selected" : ""}>${esc(ch)}（${cnt}）</option>`;
+      }).join("");
+
+    $("focus-type-filter").innerHTML = `<option value="all">全部题型</option>` +
+      TYPE_ORDER.map(t => {
+        const cnt = allUnion.filter(x => x.type === t).length;
+        return `<option value="${t}" ${focusType === t ? "selected" : ""}>${TYPE_LABELS[t]}（${cnt}）</option>`;
+      }).join("");
+
+    document.querySelectorAll("#focus-filter-pills .pill-btn").forEach(b => {
+      b.classList.toggle("on", b.dataset.focusfilter === focusFilter);
+      if (b.dataset.focusfilter === "union") b.textContent = `全部并集 (${allUnion.length})`;
+      if (b.dataset.focusfilter === "both") b.textContent = `既错又收藏 (${bothCnt})`;
+      if (b.dataset.focusfilter === "wrong") b.textContent = `含错题 (${wrongCnt})`;
+      if (b.dataset.focusfilter === "star") b.textContent = `含收藏 (${starCnt})`;
+      if (b.dataset.focusfilter === "big") b.textContent = `其中大题 (${bigCnt})`;
+    });
+
+    const list = getFilteredFocusItems();
+    $("focus-subtitle").textContent = allUnion.length
+      ? `并集去重共 ${allUnion.length} 题（错题 ${wrongCnt} · 收藏 ${starCnt} · 重合 ${bothCnt}）· 当前显示 ${list.length} 题`
+      : "目前还没有错题或收藏题；刷题时答错或点右上角书签收藏后，会自动汇集到这里";
+    $("btn-focus-drill").disabled = list.length === 0;
+    $("btn-focus-toggle-all").textContent = focusHideAll ? "展开全部答案" : "隐藏答案自测";
+
+    const container = $("focus-list");
+    if (!list.length) {
+      container.innerHTML = `<div class="empty-box">${allUnion.length ? "当前筛选条件下没有题目，试试切换筛选胶囊或清空搜索。" : "暂无错题与收藏题！刷题时答错或收藏的题目会自动出现在这里，自动去重。"}</div>`;
+      return;
+    }
+
+    const letters = ["A", "B", "C", "D", "E", "F"];
+    let html = `<div class="big-cards">`;
+    list.forEach((it, idx) => {
+      const w = isWrongItem(it), s = Boolean(it.starred);
+      const isHidden = focusHideAll ? !focusToggledIds.has(it.id) : focusToggledIds.has(it.id);
+      const ansText = getAnswerDisplayText(it);
+      let optsHtml = "";
+      if ((it.type === "single" || it.type === "multi") && Array.isArray(it.opts) && it.opts.length) {
+        const rightSet = new Set(Array.isArray(it.a) ? it.a : [it.a]);
+        optsHtml = `<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;font-size:13.8px;line-height:1.55">` +
+          it.opts.map((opt, i) => {
+            const mark = !isHidden && rightSet.has(i);
+            return `<div style="padding:6px 10px;border-radius:8px;border:1px solid ${mark ? "var(--em-ok)" : "var(--em-border)"};background:${mark ? "var(--em-ok-soft, rgba(16,185,129,0.09))" : "var(--em-surface-2)"};font-weight:${mark ? "600" : "400"};color:var(--em-ink)">${letters[i] || i}. ${esc(opt)}</div>`;
+          }).join("") +
+          `</div>`;
+      }
+      html += `
+        <article class="big-card" data-focusid="${esc(it.id)}">
+          <div class="big-card-top">
+            <div class="big-card-tags">
+              <span class="big-num num">#${idx + 1}</span>
+              <span class="tag">${TYPE_LABELS[it.type]}</span>
+              ${w && s ? '<span class="tag t-wrong">错题+收藏</span>' : (w ? '<span class="tag t-wrong">错题</span>' : '<span class="tag t-review">★ 收藏</span>')}
+              <span class="tag ${phaseClass(it.phase)}">${phaseLabel(it.phase)}</span>
+              <span class="bank-row-sub" style="margin:0">${esc(it.ch)} · ${esc(it.id)}</span>
+            </div>
+            <div class="big-card-ops">
+              <button class="btn btn-soft btn-sm focus-act-star" data-id="${esc(it.id)}">${s ? "★ 已收藏" : "☆ 收藏"}</button>
+              <button class="btn btn-soft btn-sm focus-act-drill" data-id="${esc(it.id)}">单题测验</button>
+            </div>
+          </div>
+          <div class="big-stem">${esc(it.q)}</div>
+          ${optsHtml}
+          <div class="big-ans-wrap ${isHidden ? "is-hidden" : ""}">
+            <div class="big-ans-box">
+              <div class="big-ans-label">标准答案</div>
+              <div class="big-ans-body">${esc(ansText)}</div>
+            </div>
+            ${it.exp ? `<div class="big-exp-box"><div class="big-exp-label">解析与速记</div><div class="big-exp-body">${esc(it.exp)}</div></div>` : ""}
+          </div>
+          <div class="big-card-foot">
+            <span class="bank-row-sub" style="margin:0">${it.lapses > 0 ? `累计答错 ${it.lapses} 次` : (it.seen > 0 ? `已刷 ${it.seen} 次` : "手动收藏")}</span>
+            <button class="btn btn-soft btn-sm focus-act-toggle" data-id="${esc(it.id)}">${isHidden ? "显示答案与解析" : "收起答案"}</button>
+          </div>
+        </article>
+      `;
+    });
+    html += `</div>`;
+    container.innerHTML = html;
+
+    container.querySelectorAll(".focus-act-toggle").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.dataset.id;
+        if (focusToggledIds.has(id)) focusToggledIds.delete(id);
+        else focusToggledIds.add(id);
+        renderFocusPage();
+      };
+    });
+    container.querySelectorAll(".focus-act-star").forEach(btn => {
+      btn.onclick = () => {
+        const it = ITEM_MAP.get(btn.dataset.id);
+        if (!it) return;
+        it.starred = !it.starred;
+        save();
+        updateNavBadges();
+        renderFocusPage();
+        toast(it.starred ? "已加入收藏" : "已取消收藏");
+      };
+    });
+    container.querySelectorAll(".focus-act-drill").forEach(btn => {
+      btn.onclick = () => startDrillSession([btn.dataset.id], "重点单题测验");
+    });
+  }
+
   function getFilteredBankItems() {
     const now = Date.now();
     const q = bankQuery.trim().toLowerCase();
     return ITEMS.filter(it => {
       if (bankChapter !== "all" && it.ch !== bankChapter) return false;
       if (bankType !== "all" && it.type !== bankType) return false;
+      if (bankFilter === "focus" && !(isWrongItem(it) || it.starred)) return false;
       if (bankFilter === "big" && it.type !== "fill" && it.type !== "short") return false;
       if (bankFilter === "wrong" && !isWrongItem(it)) return false;
       if (bankFilter === "star" && !it.starred) return false;
@@ -4447,6 +4673,7 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     $("btn-resume-drop").onclick = () => abandonActiveLearn(true);
 
     $("btn-go-big").onclick = () => showPage("big");
+    $("btn-go-focus").onclick = () => showPage("focus");
     $("btn-drill-wrong").onclick = () => {
       const ids = ITEMS.filter(isWrongItem).map(x => x.id);
       startDrillSession(ids, "错题专项强化");
@@ -4485,6 +4712,35 @@ textarea.code-io:focus { border-color: var(--em-pri); }
     $("btn-big-drill").onclick = () => {
       const ids = getFilteredBigItems().map(x => x.id);
       startDrillSession(ids, `大题专项 (${ids.length}题)`);
+    };
+
+    $("focus-search").oninput = (e) => {
+      focusQuery = e.target.value;
+      renderFocusPage();
+    };
+    $("focus-ch-filter").onchange = (e) => {
+      focusChapter = e.target.value;
+      renderFocusPage();
+    };
+    $("focus-type-filter").onchange = (e) => {
+      focusType = e.target.value;
+      renderFocusPage();
+    };
+    document.querySelectorAll("#focus-filter-pills .pill-btn").forEach(btn => {
+      btn.onclick = () => {
+        focusFilter = btn.dataset.focusfilter;
+        renderFocusPage();
+      };
+    });
+    $("btn-focus-toggle-all").onclick = () => {
+      focusHideAll = !focusHideAll;
+      focusToggledIds.clear();
+      renderFocusPage();
+      toast(focusHideAll ? "已隐藏全部答案，点击单题可核对" : "已展开全部答案与解析");
+    };
+    $("btn-focus-drill").onclick = () => {
+      const ids = getFilteredFocusItems().map(x => x.id);
+      startDrillSession(ids, `错题+收藏并集 (${ids.length}题)`);
     };
 
     $("bank-search").oninput = (e) => {
